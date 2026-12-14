@@ -1,0 +1,317 @@
+{
+  "SampleDataVersion": 1,
+  "Users": [
+    {
+      "Id": "974347ab-9da1-440d-9688-902a5c21546c",
+      "Username": "admin@dwcc.edu.ph",
+      "DisplayName": "DWCC Administrator",
+      "Role": "Admin",
+      "PasswordHash": "AQAAAAIAAYagAAAAEJUpz31x1bhXLS4u7KNJV59C5SB9ANxeF6KYt2qJgTx8zZlQMrG21sMnm6l1617w/A=="
+    },
+    {
+      "Id": "22b206e4-93eb-45e7-832c-2f5cd43e3f4b",
+      "Username": "security@dwcc.edu.ph",
+      "DisplayName": "Campus Security",
+      "Role": "Security",
+      "PasswordHash": "AQAAAAIAAYagAAAAEGkoZWzjrSZT2BVOQnbV2oHxsHHIHgDK8fafr4p0v89SXjmuv19SofgfjavClG3aUQ=="
+    },
+    {
+      "Id": "972fc929-a9ce-4fd5-8378-3f49abeb649c",
+      "Username": "dre05",
+      "DisplayName": "Andrew",
+      "Role": "Security",
+      "PasswordHash": "AQAAAAIAAYagAAAAEMZqjDqEYw16sEYHQpuknR8TW5oVZTGVBio0JGLAzxdA6WscVigdLNXI7irezjRjdA=="
+    }
+  ],
+  "Vehicles": [
+    {
+      "Id": "5d52a571-32e8-4ee2-87fe-95ad31067f9e",
+      "PlateNumber": "56244",
+      "VehicleType": "Motorcycle",
+      "OwnerName": "Andrew Gay P. Fernandez",
+      "OwnerType": "Student",
+      "RegisteredAt": "2026-12-13T23:00:35.493903+08:00"
+    },
+    {
+      "Id": "148936e7-a84c-4254-a209-005164583e10",
+      "PlateNumber": "56225",
+      "VehicleType": "Sedan",
+      "OwnerName": "Jasmine Oz",
+      "OwnerType": "Student",
+      "RegisteredAt": "2026-12-13T23:04:55.066844+08:00"
+    },
+    {
+      "Id": "c2781985-b68e-4df1-b899-14b43f0e456c",
+      "PlateNumber": "ABC 1001",
+      "VehicleType": "Sedan",
+      "OwnerName": "Juan Dela Cruz",
+      "OwnerType": "Student",
+      "RegisteredAt": "2026-11-13T23:18:55.59701+08:00"
+    },
+    {
+      "Id": "6af8f4f4-e4be-4a84-9420-c432d7b45879",
+      "PlateNumber": "ABC 1002",
+      "VehicleType": "Motorcycle",
+      "OwnerName": "Maria Santos",
+      "OwnerType": "Student",
+      "RegisteredAt": "2026-11-13T23:18:55.59701+08:00"
+    },
+    {
+      "Id": "5d8914d1-6f01-4dc0-81a3-316ba4d5a14f",
+      "PlateNumber": "XYZ 2020",
+      "VehicleType": "SUV",
+      "OwnerName": "Carlos Reyes",
+      "OwnerType": "Faculty/Staff",
+      "RegisteredAt": "2026-11-13T23:18:55.59701+08:00"
+    },
+    {
+      "Id": "b4b956e4-652c-4112-9853-24f67bd5b0c8",
+      "PlateNumber": "DWCC 88",
+      "VehicleType": "Van",
+      "OwnerName": "Camille Garcia",
+      "OwnerType": "Faculty/Staff",
+      "RegisteredAt": "2026-11-13T23:18:55.59701+08:00"
+    },
+    {
+      "Id": "2479ff39-df71-4b8c-8ead-8563e9fd6cfc",
+      "PlateNumber": "VIS 101",
+      "VehicleType": "Sedan",
+      "OwnerName": "Visitor One",
+      "OwnerType": "Visitor",
+      "RegisteredAt": "2026-11-13T23:18:55.59701+08:00"
+    },
+    {
+      "Id": "1b254a5f-a810-4f85-ab6b-d35f1f4baa9f",
+      "PlateNumber": "VIS 102",
+      "VehicleType": "Pickup",
+      "OwnerName": "Visitor Two",
+      "OwnerType": "Visitor",
+      "RegisteredAt": "2026-11-13T23:18:55.59701+08:00"
+    },
+    {
+      "Id": "b307a6ed-15a8-4fb1-9ff7-22fddf079ec6",
+      "PlateNumber": "MTR 3003",
+      "VehicleType": "Motorcycle",
+      "OwnerName": "Andrea Lopez",
+      "OwnerType": "Student",
+      "RegisteredAt": "2026-11-13T23:18:55.59701+08:00"
+    },
+    {
+      "Id": "60e4dd2a-c52e-4708-8430-bb17c3ab10cf",
+      "PlateNumber": "ABC 4004",
+      "VehicleType": "Sedan",
+      "OwnerName": "Mark Villanueva",
+      "OwnerType": "Faculty/Staff",
+      "RegisteredAt": "2026-11-13T23:18:55.59701+08:00"
+    },
+    {
+      "Id": "2a5e4fa1-3c05-4e89-a376-b5982488aabb",
+      "PlateNumber": "43446",
+      "VehicleType": "SUV",
+      "OwnerName": "Lean Perez",
+      "OwnerType": "Student",
+      "RegisteredAt": "2026-12-14T23:49:12.470393+08:00"
+    }
+  ],
+  "Slots": [
+    {
+      "Id": "fedfbf8a-4f2e-40e0-8380-cea3964442fe",
+      "Code": "P-01",
+      "IsActive": true
+    },
+    {
+      "Id": "dcd5e8d2-9a1c-455a-91cb-dd8156b63fe9",
+      "Code": "P-02",
+      "IsActive": false
+    },
+    {
+      "Id": "cab31490-60e2-4b4d-9d70-762bae75f3fc",
+      "Code": "P-03",
+      "IsActive": true
+    },
+    {
+      "Id": "c55d0786-4a9f-4b2c-8bf7-d9cf35da785a",
+      "Code": "P-04",
+      "IsActive": true
+    },
+    {
+      "Id": "7ff73814-3e3c-453a-b57a-ad11b2de569a",
+      "Code": "P-05",
+      "IsActive": true
+    },
+    {
+      "Id": "90e5881c-bb78-4231-8edc-b7b438598d1f",
+      "Code": "P-06",
+      "IsActive": true
+    },
+    {
+      "Id": "3d540b49-cf4a-4b58-9908-88fbc2380a5d",
+      "Code": "P-07",
+      "IsActive": true
+    },
+    {
+      "Id": "7dbedd6f-ce14-4b6d-bf43-6533db6e9cbf",
+      "Code": "P-08",
+      "IsActive": true
+    },
+    {
+      "Id": "cb2c17d2-8372-48c7-9928-08de9fb7864f",
+      "Code": "P-09",
+      "IsActive": true
+    },
+    {
+      "Id": "46ea5d09-278f-4515-8e44-8d5ad77ae8ec",
+      "Code": "P-10",
+      "IsActive": true
+    },
+    {
+      "Id": "f32f2742-ac05-4296-8a81-a98f98d9c9a3",
+      "Code": "P-11",
+      "IsActive": true
+    },
+    {
+      "Id": "3ac60636-5889-45d8-aedc-d046a8ef870b",
+      "Code": "P-12",
+      "IsActive": true
+    },
+    {
+      "Id": "1cccc5dc-3610-4573-8fdf-3c26445b1e6d",
+      "Code": "P-13",
+      "IsActive": true
+    },
+    {
+      "Id": "e6fb071a-7084-45f6-80ff-b95b22ea16a2",
+      "Code": "P-14",
+      "IsActive": true
+    },
+    {
+      "Id": "647d24cc-54cf-487d-b219-126fe3c3edcb",
+      "Code": "P-15",
+      "IsActive": true
+    },
+    {
+      "Id": "ccfc3609-e9ad-47f2-bfde-2d505ff992a4",
+      "Code": "P-16",
+      "IsActive": true
+    },
+    {
+      "Id": "bb75cde0-4424-406d-b997-b69b81391854",
+      "Code": "P-17",
+      "IsActive": true
+    },
+    {
+      "Id": "01a796e2-a9fc-4bca-80cb-96497da7c7fb",
+      "Code": "P-18",
+      "IsActive": true
+    },
+    {
+      "Id": "ecbc6ce0-679c-4f61-8ba6-a28adf4d1f5a",
+      "Code": "P-19",
+      "IsActive": true
+    },
+    {
+      "Id": "ee94cadb-aa1d-4803-8b91-d3ac8405d6fa",
+      "Code": "P-20",
+      "IsActive": true
+    },
+    {
+      "Id": "d82a6a45-0b1b-40e9-bdd4-739401f430e1",
+      "Code": "P-21",
+      "IsActive": true
+    },
+    {
+      "Id": "d0a0a4dd-0b15-4589-96b6-601d9a543be2",
+      "Code": "P-22",
+      "IsActive": true
+    },
+    {
+      "Id": "5bf6247e-1ada-4765-a69c-0646c5f42314",
+      "Code": "P-23",
+      "IsActive": true
+    },
+    {
+      "Id": "2c86ab98-f94a-4f10-be18-83517378e8c9",
+      "Code": "P-24",
+      "IsActive": true
+    }
+  ],
+  "Visits": [
+    {
+      "Id": "720a1c95-d1ef-422e-9bc5-0603022bdf57",
+      "VehicleId": "5d52a571-32e8-4ee2-87fe-95ad31067f9e",
+      "SlotId": "fedfbf8a-4f2e-40e0-8380-cea3964442fe",
+      "EntryTime": "2026-12-13T23:05:25.842136+08:00",
+      "ExitTime": "2026-12-13T23:05:35.868226+08:00"
+    },
+    {
+      "Id": "fe1f3c7d-a457-475b-89ba-72413a5255ae",
+      "VehicleId": "148936e7-a84c-4254-a209-005164583e10",
+      "SlotId": "cab31490-60e2-4b4d-9d70-762bae75f3fc",
+      "EntryTime": "2026-12-13T23:05:42.747284+08:00",
+      "ExitTime": null
+    },
+    {
+      "Id": "34696ab5-1db7-49dd-a92f-a764341ddfac",
+      "VehicleId": "c2781985-b68e-4df1-b899-14b43f0e456c",
+      "SlotId": "fedfbf8a-4f2e-40e0-8380-cea3964442fe",
+      "EntryTime": "2026-12-13T22:03:55.59701+08:00",
+      "ExitTime": null
+    },
+    {
+      "Id": "ff795e1f-cc16-4c47-b086-5aee99db7f08",
+      "VehicleId": "b4b956e4-652c-4112-9853-24f67bd5b0c8",
+      "SlotId": "c55d0786-4a9f-4b2c-8bf7-d9cf35da785a",
+      "EntryTime": "2026-12-13T22:39:55.59701+08:00",
+      "ExitTime": null
+    },
+    {
+      "Id": "fbdbcb1e-920c-48ad-876d-b93118e8a571",
+      "VehicleId": "2479ff39-df71-4b8c-8ead-8563e9fd6cfc",
+      "SlotId": "7ff73814-3e3c-453a-b57a-ad11b2de569a",
+      "EntryTime": "2026-12-13T22:51:55.59701+08:00",
+      "ExitTime": null
+    },
+    {
+      "Id": "1b345e2b-3599-4f06-a0a2-004780a2e9c5",
+      "VehicleId": "1b254a5f-a810-4f85-ab6b-d35f1f4baa9f",
+      "SlotId": "90e5881c-bb78-4231-8edc-b7b438598d1f",
+      "EntryTime": "2026-12-13T17:18:55.59701+08:00",
+      "ExitTime": "2026-12-13T18:18:55.59701+08:00"
+    },
+    {
+      "Id": "f905f093-306f-4129-80f3-c78c416f1e9f",
+      "VehicleId": "b307a6ed-15a8-4fb1-9ff7-22fddf079ec6",
+      "SlotId": "3d540b49-cf4a-4b58-9908-88fbc2380a5d",
+      "EntryTime": "2026-12-13T19:18:55.59701+08:00",
+      "ExitTime": "2026-12-13T20:03:55.59701+08:00"
+    },
+    {
+      "Id": "fd0b4ee7-2ed0-46e1-ab69-c4c0109f05b8",
+      "VehicleId": "60e4dd2a-c52e-4708-8430-bb17c3ab10cf",
+      "SlotId": "7dbedd6f-ce14-4b6d-bf43-6533db6e9cbf",
+      "EntryTime": "2026-12-12T19:18:55.59701+08:00",
+      "ExitTime": "2026-12-12T20:18:55.59701+08:00"
+    },
+    {
+      "Id": "4344ac0c-63a4-486d-b465-fd5cb95cf2cb",
+      "VehicleId": "c2781985-b68e-4df1-b899-14b43f0e456c",
+      "SlotId": "cb2c17d2-8372-48c7-9928-08de9fb7864f",
+      "EntryTime": "2026-12-12T17:18:55.59701+08:00",
+      "ExitTime": "2026-12-12T18:18:55.59701+08:00"
+    },
+    {
+      "Id": "9cb5223b-4e8c-43ea-9fae-f7775678ed07",
+      "VehicleId": "5d8914d1-6f01-4dc0-81a3-316ba4d5a14f",
+      "SlotId": "46ea5d09-278f-4515-8e44-8d5ad77ae8ec",
+      "EntryTime": "2026-12-06T11:18:55.59701+08:00",
+      "ExitTime": "2026-12-06T13:18:55.59701+08:00"
+    },
+    {
+      "Id": "91ffb9e8-11f4-4818-9768-26c0970b7ad3",
+      "VehicleId": "2a5e4fa1-3c05-4e89-a376-b5982488aabb",
+      "SlotId": "3d540b49-cf4a-4b58-9908-88fbc2380a5d",
+      "EntryTime": "2026-12-14T23:49:27.26507+08:00",
+      "ExitTime": "2026-12-14T23:49:55.251215+08:00"
+    }
+  ]
+}

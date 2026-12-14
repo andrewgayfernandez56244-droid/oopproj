@@ -1,0 +1,34 @@
+@model IReadOnlyList<ActivityRow>
+@{
+    ViewData["Title"] = "Vehicle check-out";
+}
+<section class="page-heading">
+    <div><p class="eyebrow">VEHICLE MOVEMENT</p><h1>Active parking sessions</h1><p class="muted">Record departures to release their parking spaces.</p></div>
+    <a class="button button-secondary" asp-action="CheckIn">＋ Check in vehicle</a>
+</section>
+<section class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">ON CAMPUS</p><h2>@Model.Count active vehicle@(Model.Count == 1 ? "" : "s")</h2></div></div>
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state"><span>✓</span><strong>All clear</strong><p>There are no active parking sessions.</p></div>
+    }
+    else
+    {
+        <div class="table-wrap"><table>
+            <thead><tr><th>Plate number</th><th>Owner</th><th>Slot</th><th>Entry time</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var visit in Model)
+            {
+                <tr>
+                    <td><strong class="plate">@visit.PlateNumber</strong></td><td>@visit.OwnerName</td><td>@visit.SlotCode</td>
+                    <td>@visit.EntryTime.ToLocalTime().ToString("MMM d, yyyy h:mm tt")</td>
+                    <td><form asp-action="CheckOut" method="post" class="checkout-form">
+                        <input type="hidden" name="visitId" value="@visit.VisitId" />
+                        <button class="button button-secondary button-small" type="submit">Check out</button>
+                    </form></td>
+                </tr>
+            }
+            </tbody>
+        </table></div>
+    }
+</section>

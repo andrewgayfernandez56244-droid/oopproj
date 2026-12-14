@@ -1,0 +1,56 @@
+@model IReadOnlyList<VehicleRow>
+@{
+    ViewData["Title"] = "Vehicles";
+    var search = ViewData["Search"] as string ?? "";
+}
+
+<section class="page-heading">
+    <div><p class="eyebrow">VEHICLE RECORDS</p><h1>Vehicle directory</h1><p class="muted">Search and maintain authorised campus vehicle information.</p></div>
+    @if (User.IsInRole("Admin") || User.IsInRole("Security"))
+    {
+        <a class="button button-primary" asp-action="NewVehicle">＋ Register vehicle</a>
+    }
+</section>
+<form asp-action="Vehicles" method="get" class="search-bar">
+    <label class="sr-only" for="vehicle-search">Search plate or owner</label>
+    <span aria-hidden="true">⌕</span>
+    <input id="vehicle-search" name="search" value="@search" placeholder="Search plate number or owner name" />
+    <button class="button button-secondary" type="submit">Search</button>
+    @if (!string.IsNullOrWhiteSpace(search)) { <a class="button button-quiet" asp-action="Vehicles">Clear</a> }
+</form>
+<section class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">DIRECTORY</p><h2>@Model.Count registered vehicle@(Model.Count == 1 ? "" : "s")</h2></div></div>
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state"><span>⌕</span><strong>No matching vehicles</strong><p>Try a different plate number or owner name.</p></div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Plate number</th><th>Vehicle</th><th>Registered to</th><th>Campus category</th><th>Parking status</th><th></th></tr></thead>
+                <tbody>
+                @foreach (var row in Model)
+                {
+                    <tr>
+                        <td><strong class="plate">@row.Vehicle.PlateNumber</strong></td>
+                        <td>@row.Vehicle.VehicleType</td>
+                        <td>@row.Vehicle.OwnerName</td>
+                        <td>@row.Vehicle.OwnerType</td>
+                        <td>
+                            @if (row.IsParked) { <span class="status status-active">In @row.SlotCode</span> }
+                            else { <span class="status status-done">Not parked</span> }
+                        </td>
+                        <td class="table-action">
+                            @if (User.IsInRole("Admin") || User.IsInRole("Security"))
+                            {
+                                <a class="text-link" asp-action="EditVehicle" asp-route-id="@row.Vehicle.Id">Edit</a>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

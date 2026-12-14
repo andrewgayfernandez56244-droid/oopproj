@@ -1,0 +1,62 @@
+@model IReadOnlyList<SlotRow>
+@{
+    ViewData["Title"] = "Parking availability";
+    var activeSlots = Model.Where(row => row.Slot.IsActive).ToList();
+}
+
+<section class="page-heading">
+    <div><p class="eyebrow">LIVE CAPACITY</p><h1>Parking availability</h1><p class="muted">Slot status updates when vehicles are checked in or out.</p></div>
+    @if (User.IsInRole("Admin") || User.IsInRole("Security"))
+    {
+        <a class="button button-primary" asp-action="CheckIn">＋ Record vehicle entry</a>
+    }
+</section>
+<section class="availability-summary">
+    <div><span class="legend-dot dot-free"></span><strong>@activeSlots.Count(row => row.PlateNumber is null)</strong><span>Available</span></div>
+    <div><span class="legend-dot dot-busy"></span><strong>@activeSlots.Count(row => row.PlateNumber is not null)</strong><span>Occupied</span></div>
+    <div><span class="legend-dot dot-inactive"></span><strong>@Model.Count(row => !row.Slot.IsActive)</strong><span>Inactive</span></div>
+</section>
+<section class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">SLOT MAP</p><h2>@activeSlots.Count active spaces</h2></div><span class="muted small">Updated from check-in records</span></div>
+    <div class="slot-grid">
+        @foreach (var row in Model)
+        {
+            var statusClass = !row.Slot.IsActive ? "slot-inactive" : row.PlateNumber is null ? "slot-free" : "slot-busy";
+            <article class="slot-card @statusClass">
+                <div class="slot-card-top"><span class="slot-indicator"></span><strong>@row.Slot.Code</strong>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <form asp-action="SetSlotActive" method="post">
+                            <input type="hidden" name="id" value="@row.Slot.Id" />
+                            <input type="hidden" name="isActive" value="@(!row.Slot.IsActive)" />
+                            <button class="icon-button" aria-label="@(row.Slot.IsActive ? "Deactivate" : "Activate") @row.Slot.Code" title="@(row.Slot.IsActive ? "Deactivate slot" : "Activate slot")" type="submit">@(row.Slot.IsActive ? "⋯" : "↻")</button>
+                        </form>
+                    }
+                </div>
+                @if (!row.Slot.IsActive)
+                {
+                    <span class="slot-state">Inactive</span>
+                }
+                else if (row.PlateNumber is not null)
+                {
+                    <span class="plate">@row.PlateNumber</span><span class="slot-state">Occupied</span>
+                }
+                else
+                {
+                    <span class="slot-state">Available</span>
+                }
+            </article>
+        }
+    </div>
+</section>
+@if (User.IsInRole("Admin"))
+{
+    <section class="panel slot-admin">
+        <div><p class="eyebrow">ADMINISTRATION</p><h2>Manage parking spaces</h2><p class="muted">Add a new space or deactivate one that is temporarily unavailable.</p></div>
+        <form asp-action="AddSlot" method="post" class="inline-form">
+            <label class="sr-only" for="slot-code">New slot code</label>
+            <input id="slot-code" name="Code" placeholder="e.g. P-25" required maxlength="12" pattern="[A-Za-z0-9-]+" />
+            <button class="button button-secondary" type="submit">Add slot</button>
+        </form>
+    </section>
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12283c" />
+    <title>@ViewData["Title"] · DWCC ParkSys</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <header class="topbar">
+            <a class="brand" asp-controller="Parking" asp-action="Index"><span class="brand-mark">P</span><span><strong>ParkSys</strong><small>DWCC CAMPUS</small></span></a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a asp-controller="Parking" asp-action="Index">Dashboard</a>
+                <a asp-controller="Parking" asp-action="Slots">Availability</a>
+                <a asp-controller="Parking" asp-action="Vehicles">Vehicles</a>
+                <a asp-controller="Parking" asp-action="History">History</a>
+                @if (User.IsInRole("Admin") || User.IsInRole("Security")) { <a asp-controller="Parking" asp-action="CheckOut">Movements</a> }
+                @if (User.IsInRole("Admin")) { <a asp-controller="Parking" asp-action="Reports">Reports</a><a asp-controller="Parking" asp-action="Users">Users</a> }
+            </nav>
+            <div class="account-menu">
+                <span class="account-name">@User.FindFirst("display_name")?.Value</span><span class="role-badge">@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</span>
+                <form asp-controller="Account" asp-action="Logout" method="post"><button class="button button-quiet button-small" type="submit">Sign out</button></form>
+            </div>
+        </header>
+    }
+    @if (TempData["Notice"] is string notice) { <div class="flash flash-success" role="status">@notice</div> }
+    @if (TempData["Error"] is string error) { <div class="flash flash-error" role="alert">@error</div> }
+    <main class="app-main" role="main">@RenderBody()</main>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <footer class="app-footer"><span>DWCC ParkSys · Campus parking management</span><a asp-controller="Home" asp-action="Privacy">Privacy notice</a></footer>
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

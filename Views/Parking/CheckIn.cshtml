@@ -1,0 +1,37 @@
+@model EntryInput
+@{
+    ViewData["Title"] = "Vehicle check-in";
+    var vehicles = ViewBag.Vehicles as IReadOnlyList<VehicleRecord> ?? [];
+    var slots = ViewBag.Slots as IReadOnlyList<ParkingSlotRecord> ?? [];
+}
+
+<a class="back-link" asp-action="Index">← Back to dashboard</a>
+<section class="form-page">
+    <p class="eyebrow">VEHICLE MOVEMENT</p><h1>Record vehicle entry</h1>
+    <p class="muted">Select an authorised vehicle and assign an available parking slot.</p>
+    <form asp-action="CheckIn" method="post" class="form-stack">
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+        @if (vehicles.Count == 0)
+        {
+            <div class="notice notice-info">There are no eligible registered vehicles. <a asp-action="NewVehicle">Register a vehicle</a> first.</div>
+        }
+        @if (slots.Count == 0)
+        {
+            <div class="notice notice-warning">No parking slots are currently available.</div>
+        }
+        <label asp-for="VehicleId">Registered vehicle</label>
+        <select asp-for="VehicleId">
+            <option value="">Select a vehicle</option>
+            @foreach (var vehicle in vehicles) { <option value="@vehicle.Id">@vehicle.PlateNumber · @vehicle.OwnerName (@vehicle.OwnerType)</option> }
+        </select>
+        <span asp-validation-for="VehicleId" class="validation"></span>
+        <label asp-for="SlotId">Available parking slot</label>
+        <select asp-for="SlotId">
+            <option value="">Select a slot</option>
+            @foreach (var slot in slots) { <option value="@slot.Id">@slot.Code</option> }
+        </select>
+        <span asp-validation-for="SlotId" class="validation"></span>
+        <div class="form-help">Entry time is recorded automatically when you confirm. The slot is reserved as part of the same operation.</div>
+        <div class="form-actions"><a class="button button-quiet" asp-action="Slots">Cancel</a><button class="button button-primary" type="submit" disabled="@(vehicles.Count == 0 || slots.Count == 0)">Confirm check-in</button></div>
+    </form>
+</section>

@@ -1,0 +1,28 @@
+@model VehicleInput
+@{
+    var editing = Model.Id.HasValue;
+    ViewData["Title"] = editing ? "Edit vehicle" : "Register vehicle";
+}
+
+<a class="back-link" asp-action="Vehicles">← Back to vehicles</a>
+<section class="form-page">
+    <p class="eyebrow">VEHICLE RECORDS</p>
+    <h1>@(editing ? "Update vehicle" : "Register a vehicle")</h1>
+    <p class="muted">Collect only the vehicle and owner details needed for campus parking.</p>
+    <form asp-action="SaveVehicle" method="post" class="form-stack">
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+        <div class="field-grid">
+            <div><label asp-for="PlateNumber">Plate number</label><input asp-for="PlateNumber" placeholder="ABC 1234" autocomplete="off" /><span asp-validation-for="PlateNumber" class="validation"></span></div>
+            <div><label asp-for="VehicleType">Vehicle type</label><select asp-for="VehicleType">
+                <option value="">Select type</option><option>Motorcycle</option><option>Sedan</option><option>SUV</option><option>Van</option><option>Pickup</option><option>Other</option>
+            </select><span asp-validation-for="VehicleType" class="validation"></span></div>
+            <div><label asp-for="OwnerName">Owner name</label><input asp-for="OwnerName" autocomplete="name" /><span asp-validation-for="OwnerName" class="validation"></span></div>
+            <div><label asp-for="OwnerType">Campus category</label><select asp-for="OwnerType">
+                <option value="">Select category</option><option>Student</option><option>Faculty/Staff</option><option>Visitor</option>
+            </select><span asp-validation-for="OwnerType" class="validation"></span></div>
+        </div>
+        <p class="form-help">Vehicle information is restricted to authorised parking personnel and used for campus parking administration.</p>
+        <div class="form-actions"><a class="button button-quiet" asp-action="Vehicles">Cancel</a><button type="submit" class="button button-primary">@(editing ? "Save changes" : "Register vehicle")</button></div>
+    </form>
+</section>

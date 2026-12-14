@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Privacy notice";
+}
+<a class="back-link" asp-controller="Parking" asp-action="Index">← Back to dashboard</a>
+<section class="form-page">
+    <p class="eyebrow">DATA PRIVACY</p>
+    <h1>Privacy notice</h1>
+    <p class="muted">DWCC ParkSys is a prototype for campus parking administration and is designed to follow data-minimisation principles.</p>
+    <div class="privacy-content">
+        <h2>Information collected</h2>
+        <p>The prototype records a vehicle plate number, vehicle type, owner name, campus category, parking slot, entry and exit timestamps, and authorised operator account details.</p>
+        <h2>Purpose and access</h2>
+        <p>These details are used to register authorised vehicles, coordinate parking, keep a movement history, and prepare usage reports. Access is limited by account role. Administrators can manage records and reports; security personnel can process parking movements.</p>
+        <h2>Storage and retention</h2>
+        <p>Prototype data is stored in a local JSON file under <code>App_Data</code>. Use dummy data during development. Before any real deployment, the institution must approve the privacy notice, access controls, retention period, backup process, secure hosting, and data-subject procedures consistent with Republic Act No. 10173.</p>
+        <h2>Important</h2>
+        <p>This prototype has not been reviewed for production use or approved by the school’s Data Protection Officer. Do not enter real student, employee, or visitor information until the institution has completed its privacy and security review.</p>
+    </div>
+</section>

@@ -1,0 +1,53 @@
+@model ReportViewModel
+@{
+    ViewData["Title"] = "Parking reports";
+}
+<section class="page-heading">
+    <div><p class="eyebrow">PARKING ANALYTICS</p><h1>Parking reports</h1><p class="muted">Review recorded campus vehicle movement.</p></div>
+    <a class="button button-secondary" asp-action="ExportReport" asp-route-period="@Model.Period" asp-route-date="@Model.Date.ToString("yyyy-MM-dd")" asp-route-year="@Model.Year" asp-route-month="@Model.Month">↓ Download CSV</a>
+</section>
+<section class="panel report-filter">
+    <form asp-action="Reports" method="get" class="filter-form">
+        <div><label for="period">Report period</label><select id="period" name="period">
+            <option value="daily" selected="@(Model.Period == "daily")">Daily</option><option value="monthly" selected="@(Model.Period == "monthly")">Monthly</option>
+        </select></div>
+        <div id="daily-fields" hidden="@(Model.Period != "daily")"><label for="date">Date</label><input id="date" type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" /></div>
+        <div id="monthly-fields" hidden="@(Model.Period != "monthly")">
+            <label for="month">Month</label><select id="month" name="month">
+                @for (var month = 1; month <= 12; month++) { <option value="@month" selected="@(Model.Month == month)">@System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(month)</option> }
+            </select>
+        </div>
+        <div id="year-field" hidden="@(Model.Period != "monthly")"><label for="year">Year</label><input id="year" name="year" type="number" min="2000" max="2100" value="@Model.Year" /></div>
+        <button class="button button-primary filter-button" type="submit">Run report</button>
+    </form>
+</section>
+<div class="report-period"><span class="eyebrow">REPORTING PERIOD</span><strong>@Model.PeriodLabel</strong></div>
+<section class="metric-grid report-metrics">
+    <article class="metric-card"><span class="metric-icon icon-blue">↘</span><div><p>Vehicle entries</p><strong>@Model.Entries</strong></div><span class="metric-foot">Check-ins recorded</span></article>
+    <article class="metric-card"><span class="metric-icon icon-green">↗</span><div><p>Vehicle exits</p><strong>@Model.Exits</strong></div><span class="metric-foot">Check-outs recorded</span></article>
+    <article class="metric-card"><span class="metric-icon icon-violet">▤</span><div><p>Unique vehicles</p><strong>@Model.UniqueVehicles</strong></div><span class="metric-foot">Vehicles with a recorded entry</span></article>
+</section>
+<section class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">ACTIVITY DETAIL</p><h2>Vehicle movement</h2></div></div>
+    @if (Model.Visits.Count == 0)
+    {
+        <div class="empty-state"><span>▥</span><strong>No records for this period</strong><p>Try another date or month.</p></div>
+    }
+    else
+    {
+        <div class="table-wrap"><table>
+            <thead><tr><th>Plate number</th><th>Owner</th><th>Slot</th><th>Entry</th><th>Exit</th></tr></thead>
+            <tbody>@foreach (var visit in Model.Visits)
+            {
+                <tr><td><strong class="plate">@visit.PlateNumber</strong></td><td>@visit.OwnerName</td><td>@visit.SlotCode</td><td>@visit.EntryTime.ToLocalTime().ToString("MMM d, h:mm tt")</td><td>@(visit.ExitTime?.ToLocalTime().ToString("MMM d, h:mm tt") ?? "Still parked")</td></tr>
+            }</tbody>
+        </table></div>
+    }
+</section>
+<script>
+    document.getElementById('period').addEventListener('change', function () {
+        document.getElementById('daily-fields').hidden = this.value !== 'daily';
+        document.getElementById('monthly-fields').hidden = this.value !== 'monthly';
+        document.getElementById('year-field').hidden = this.value !== 'monthly';
+    });
+</script>

@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<section class="login-shell">
+    <div class="login-brand">
+        <div class="brand-mark">P</div>
+        <p class="eyebrow">DIVINE WORD COLLEGE OF CALAPAN</p>
+        <h1>DWCC ParkSys</h1>
+        <p>Campus parking, organised.</p>
+    </div>
+    <div class="login-card">
+        <p class="eyebrow">STAFF ACCESS</p>
+        <h2>Sign in to your account</h2>
+        <p class="muted">Use your assigned administrator or security account.</p>
+        <form asp-action="Login" method="post" class="form-stack">
+            <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+            <div asp-validation-summary="ModelOnly" class="validation"></div>
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username" required />
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+            <button class="button button-primary button-wide" type="submit">Sign in</button>
+        </form>
+        <div class="demo-hint">
+            <strong>Prototype demo accounts</strong>
+            <span>Admin: admin@dwcc.edu.ph / Admin123!</span>
+            <span>Security: security@dwcc.edu.ph / Security123!</span>
+            <small>Sample vehicles and parking activity are included. Replace demo credentials before deployment.</small>
+        </div>
+        <p class="privacy-note">Only authorised personnel can access registered vehicle and parking records.</p>
+    </div>
+</section>

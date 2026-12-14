@@ -1,0 +1,32 @@
+@model UserInput
+@{
+    ViewData["Title"] = "User management";
+    var users = ViewBag.Users as IReadOnlyList<UserRow> ?? [];
+}
+<section class="page-heading">
+    <div><p class="eyebrow">ACCESS CONTROL</p><h1>User management</h1><p class="muted">Create accounts for staff responsible for campus parking.</p></div>
+</section>
+<div class="content-grid users-grid">
+    <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">ACCOUNTS</p><h2>Authorised users</h2></div></div>
+        <div class="user-list">
+            @foreach (var user in users)
+            {
+                <div class="user-row"><span class="avatar">@user.DisplayName[..1].ToUpperInvariant()</span><span class="user-info"><strong>@user.DisplayName</strong><small>@user.Username</small></span><span class="role-badge">@user.Role</span></div>
+            }
+        </div>
+        <p class="form-help">User deletion and password resets are not exposed in this prototype to avoid accidental loss of accountability.</p>
+    </section>
+    <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">NEW ACCOUNT</p><h2>Add authorised user</h2></div></div>
+        <form asp-action="CreateUser" method="post" class="form-stack">
+            <div asp-validation-summary="ModelOnly" class="validation"></div>
+            <label asp-for="DisplayName">Display name</label><input asp-for="DisplayName" autocomplete="name" /><span asp-validation-for="DisplayName" class="validation"></span>
+            <label asp-for="Username">Username</label><input asp-for="Username" autocomplete="username" /><span asp-validation-for="Username" class="validation"></span>
+            <label asp-for="Role">Role</label><select asp-for="Role"><option value="Security">Security personnel</option><option value="Admin">Administrator</option></select>
+            <label asp-for="Password">Temporary password</label><input asp-for="Password" type="password" autocomplete="new-password" /><span asp-validation-for="Password" class="validation"></span>
+            <small class="form-help">At least 12 characters. Share it securely and have the user change it before using the system.</small>
+            <button class="button button-primary button-wide" type="submit">Create account</button>
+        </form>
+    </section>
+</div>

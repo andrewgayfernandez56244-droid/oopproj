@@ -1,0 +1,40 @@
+@model IReadOnlyList<ActivityRow>
+@{
+    ViewData["Title"] = "Parking history";
+    var search = ViewData["Search"] as string ?? "";
+}
+<section class="page-heading">
+    <div><p class="eyebrow">MOVEMENT ARCHIVE</p><h1>Parking history</h1><p class="muted">The 200 most recent recorded parking sessions.</p></div>
+    @if (User.IsInRole("Admin") || User.IsInRole("Security"))
+    {
+        <a class="button button-secondary" asp-action="CheckOut">View active sessions</a>
+    }
+</section>
+<form asp-action="History" method="get" class="search-bar">
+    <label class="sr-only" for="history-search">Search plate or owner</label><span aria-hidden="true">⌕</span>
+    <input id="history-search" name="search" value="@search" placeholder="Search plate number or owner name" />
+    <button class="button button-secondary" type="submit">Search</button>
+    @if (!string.IsNullOrWhiteSpace(search)) { <a class="button button-quiet" asp-action="History">Clear</a> }
+</form>
+<section class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">PARKING SESSIONS</p><h2>@Model.Count recent record@(Model.Count == 1 ? "" : "s")</h2></div></div>
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state"><span>◷</span><strong>No matching history</strong><p>Recorded vehicle movements will appear here.</p></div>
+    }
+    else
+    {
+        <div class="table-wrap"><table>
+            <thead><tr><th>Plate number</th><th>Owner</th><th>Slot</th><th>Entry time</th><th>Exit time</th><th>Status</th></tr></thead>
+            <tbody>@foreach (var visit in Model)
+            {
+                <tr>
+                    <td><strong class="plate">@visit.PlateNumber</strong></td><td>@visit.OwnerName</td><td>@visit.SlotCode</td>
+                    <td>@visit.EntryTime.ToLocalTime().ToString("MMM d, yyyy h:mm tt")</td>
+                    <td>@(visit.ExitTime?.ToLocalTime().ToString("MMM d, yyyy h:mm tt") ?? "—")</td>
+                    <td>@if (visit.ExitTime is null) { <span class="status status-active">Parked</span> } else { <span class="status status-done">Complete</span> }</td>
+                </tr>
+            }</tbody>
+        </table></div>
+    }
+</section>

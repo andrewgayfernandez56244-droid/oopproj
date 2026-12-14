@@ -1,0 +1,86 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var displayName = User.FindFirst("display_name")?.Value ?? User.Identity?.Name;
+}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">CAMPUS OPERATIONS</p>
+        <h1>Good day, @displayName</h1>
+        <p class="muted">Here’s the current parking picture at DWCC.</p>
+    </div>
+    @if (User.IsInRole("Admin") || User.IsInRole("Security"))
+    {
+        <a class="button button-primary" asp-action="CheckIn">＋ Record vehicle entry</a>
+    }
+</section>
+
+<section class="metric-grid" aria-label="Parking summary">
+    <article class="metric-card">
+        <span class="metric-icon icon-blue">▦</span>
+        <div><p>Total spaces</p><strong>@Model.TotalSlots</strong></div>
+        <span class="metric-foot">Active parking slots</span>
+    </article>
+    <article class="metric-card">
+        <span class="metric-icon icon-green">✓</span>
+        <div><p>Available now</p><strong>@Model.AvailableSlots</strong></div>
+        <span class="metric-foot">Ready for incoming vehicles</span>
+    </article>
+    <article class="metric-card">
+        <span class="metric-icon icon-amber">▣</span>
+        <div><p>Currently occupied</p><strong>@Model.OccupiedSlots</strong></div>
+        <span class="metric-foot">Active parking sessions</span>
+    </article>
+    <article class="metric-card">
+        <span class="metric-icon icon-violet">↗</span>
+        <div><p>Registered vehicles</p><strong>@Model.RegisteredVehicles</strong></div>
+        <span class="metric-foot">Authorised vehicle records</span>
+    </article>
+</section>
+
+<div class="content-grid dashboard-content">
+    <section class="panel">
+        <div class="panel-heading">
+            <div><p class="eyebrow">LIVE LOG</p><h2>Recent vehicle movement</h2></div>
+            <a class="text-link" asp-action="History">View full history <span aria-hidden="true">→</span></a>
+        </div>
+        @if (Model.RecentActivity.Count == 0)
+        {
+            <div class="empty-state"><span>◷</span><strong>No parking activity yet</strong><p>Vehicle check-ins and check-outs will appear here.</p></div>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Vehicle</th><th>Parking slot</th><th>Entry time</th><th>Status</th></tr></thead>
+                    <tbody>
+                    @foreach (var activity in Model.RecentActivity)
+                    {
+                        <tr>
+                            <td><strong class="plate">@activity.PlateNumber</strong><span class="table-sub">@activity.OwnerName</span></td>
+                            <td>@activity.SlotCode</td>
+                            <td>@activity.EntryTime.ToLocalTime().ToString("MMM d, h:mm tt")</td>
+                            <td>
+                                @if (activity.ExitTime is null) { <span class="status status-active">Parked</span> }
+                                else { <span class="status status-done">Checked out</span> }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+    <aside class="panel quick-panel">
+        <p class="eyebrow">QUICK LINKS</p>
+        <h2>Parking tools</h2>
+        <a class="quick-link" asp-action="Slots"><span class="quick-icon">▦</span><span><strong>Parking availability</strong><small>View the status of each slot</small></span><b>→</b></a>
+        <a class="quick-link" asp-action="Vehicles"><span class="quick-icon">▤</span><span><strong>Vehicle directory</strong><small>Search authorised vehicles</small></span><b>→</b></a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="quick-link" asp-action="Reports"><span class="quick-icon">▥</span><span><strong>Parking reports</strong><small>Review daily and monthly usage</small></span><b>→</b></a>
+        }
+        <div class="dashboard-note"><strong>Parking desk</strong><p>Keep check-in and check-out records current to maintain accurate slot availability.</p></div>
+    </aside>
+</div>

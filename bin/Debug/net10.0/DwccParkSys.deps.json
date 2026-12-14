@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "DwccParkSys/1.0.0": {
+        "runtime": {
+          "DwccParkSys.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "DwccParkSys/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
